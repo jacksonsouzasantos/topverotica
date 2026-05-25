@@ -1,0 +1,282 @@
+/*
+ * ÓTICA TOPVER — Design System
+ * Philosophy: "Noir Couture" — Art Deco Noir + Boutique de Alta Costura
+ * Core: Deep black (#0f0f0f) + Champagne Gold (#D4AF37) + Pure White
+ * Typography: Playfair Display (headings) + Inter (body)
+ * Signature: Gold thin lines, glassmorphism navbar, shimmer CTAs
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+}
+
+:root {
+  /* Ótica TopVer — Light Mode */
+  --radius: 0.5rem;
+  --background: oklch(0.98 0.002 60);
+  --foreground: oklch(0.12 0.01 60);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0.01 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0.01 60);
+  --primary: oklch(0.72 0.12 75);
+  --primary-foreground: oklch(0.1 0.01 60);
+  --secondary: oklch(0.96 0.003 60);
+  --secondary-foreground: oklch(0.25 0.01 60);
+  --muted: oklch(0.95 0.003 60);
+  --muted-foreground: oklch(0.55 0.01 60);
+  --accent: oklch(0.95 0.003 60);
+  --accent-foreground: oklch(0.12 0.01 60);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.88 0.005 60);
+  --input: oklch(0.88 0.005 60);
+  --ring: oklch(0.72 0.12 75);
+  /* Gold palette */
+  --gold: #D4AF37;
+  --gold-light: #E8CC6A;
+  --gold-dark: #A88A20;
+}
+
+.dark {
+  /* Ótica TopVer — Dark Mode */
+  --background: oklch(0.09 0.005 60);
+  --foreground: oklch(0.97 0.003 60);
+  --card: oklch(0.12 0.005 60);
+  --card-foreground: oklch(0.97 0.003 60);
+  --popover: oklch(0.12 0.005 60);
+  --popover-foreground: oklch(0.97 0.003 60);
+  --primary: oklch(0.72 0.12 75);
+  --primary-foreground: oklch(0.1 0.01 60);
+  --secondary: oklch(0.16 0.006 60);
+  --secondary-foreground: oklch(0.85 0.005 60);
+  --muted: oklch(0.18 0.006 60);
+  --muted-foreground: oklch(0.6 0.01 60);
+  --accent: oklch(0.18 0.006 60);
+  --accent-foreground: oklch(0.97 0.003 60);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.72 0.12 75);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* Gold shimmer button effect */
+  .btn-gold {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #D4AF37 0%, #E8CC6A 50%, #A88A20 100%);
+    color: #0f0f0f;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .btn-gold::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    transition: left 0.5s ease;
+  }
+  .btn-gold:hover::before {
+    left: 100%;
+  }
+  .btn-gold:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+  }
+  .btn-gold:active {
+    transform: scale(0.97) translateY(0);
+  }
+
+  /* Gold outline button */
+  .btn-gold-outline {
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    border: 1px solid #D4AF37;
+    color: #D4AF37;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .btn-gold-outline:hover {
+    background: rgba(212, 175, 55, 0.1);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    transform: translateY(-1px);
+  }
+  .btn-gold-outline:active {
+    transform: scale(0.97);
+  }
+
+  /* Gold thin line separator */
+  .gold-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+  }
+
+  /* Glassmorphism navbar */
+  .glass-nav {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* Card hover with gold shadow */
+  .card-hover {
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(212, 175, 55, 0.15);
+  }
+
+  /* Text gradient gold */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #D4AF37 0%, #E8CC6A 50%, #A88A20 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Scroll fade-in animation */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+
+  /* Lookbook image hover zoom */
+  .lookbook-img {
+    overflow: hidden;
+  }
+  .lookbook-img img {
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .lookbook-img:hover img {
+    transform: scale(1.05);
+  }
+
+  /* WhatsApp button pulse */
+  @keyframes whatsapp-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(37, 211, 102, 0); }
+  }
+  .btn-whatsapp {
+    animation: whatsapp-pulse 2s infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
